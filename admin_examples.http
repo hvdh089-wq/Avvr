@@ -1,0 +1,19 @@
+### صحة الخادم
+GET https://YOUR-SERVICE.onrender.com/health
+
+### إضافة قناة/فيلم/مسلسل (بدّل القيم)
+POST https://YOUR-SERVICE.onrender.com/api/v1/admin/items
+Content-Type: application/json
+X-Admin-Token: YOUR_ADMIN_TOKEN
+
+{
+  "title": "محتوى تملكه",
+  "type": "movie",
+  "description": "وصف المحتوى",
+  "category": "دراما",
+  "image_url": "https://example.com/poster.jpg",
+  "stream_url": "https://example.com/authorized-video.m3u8"
+}
+
+### عرض الكتالوج
+GET https://YOUR-SERVICE.onrender.com/api/v1/catalog

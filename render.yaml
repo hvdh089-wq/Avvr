@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: saad-drama-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn main:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.12
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/saad_drama.db
+    disk:
+      name: saad-drama-data
+      mountPath: /var/data
+      sizeGB: 1

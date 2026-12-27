@@ -1,0 +1,20 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA YILBAŞI</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Marcellus&display=swap" rel="stylesheet"><link rel="stylesheet" href="/static/css/style.css">
+<canvas id="sky"></canvas>
+<svg class="hills" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path fill="#16345c" d="M0 20L18 4l14 11L55 1l20 14 11-8 14 9v4z"/><path fill="#dbe8f7" d="M50 5l5-4 6 4-4-1-2 2z"/></svg>
+<header><a href="/" class="logo"><svg viewBox="0 0 32 32" width="30"><path fill="#e8c46a" d="M16 1l3 12 12 3-12 3-3 12-3-12-12-3 12-3z"/></svg>NOVA YILBAŞI</a>
+<nav><a href="/results" data-t="results"></a><a href="/history" data-t="history"></a><a href="/privacy" data-t="privacy"></a><select id="lang" aria-label="Language"><option value="tr">Türkçe</option><option value="ar">العربية</option><option value="en">English</option></select></nav></header>
+<main class="{{page}}">
+{% if page=="home" %}
+<section><p>A New Year. A New Beginning.</p><h1 id="title" data-t="title"></h1><div id="count" dir="ltr"></div><p id="now"></p><p data-t="nyd"></p><button id="sound"></button></section>
+<section class="box"><h2 data-t="check"></h2><form id="form">
+<label><span data-t="number"></span><input name="number" inputmode="numeric" pattern="[0-9]{6,8}" maxlength="8" required dir="ltr"></label>
+<label><span data-t="type"></span><select name="type"><option value="tam" data-t="tam"></option><option value="yarim" data-t="yarim"></option><option value="ceyrek" data-t="ceyrek"></option></select></label>
+<label><span data-t="date"></span><input type="date" name="date" value="2026-12-31" required></label>
+<button data-t="go"></button></form><div id="out" aria-live="polite"></div><button id="share" hidden data-t="share"></button></section>
+{% elif page in ("results","history") %}<h1 data-t="{{page}}"></h1>{% if page=="history" %}<input type="search" id="year" data-ph="year">{% endif %}<div id="list"></div>
+{% elif page=="privacy" %}<h1 data-t="privacy"></h1><p data-t="ptext"></p><p data-t="terms"></p>
+{% else %}<h1>404</h1><p data-t="nf"></p><a href="/">NOVA YILBAŞI</a>{% endif %}
+</main>
+<footer><span data-t="notice"></span> <a href="{{official}}" rel="noopener" target="_blank" data-t="official"></a></footer>
+<script>const DRAWS={{draws|tojson}},PAGE="{{page}}";</script><script src="/static/js/app.js"></script>

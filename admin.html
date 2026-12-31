@@ -1,9 +1,0 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin</title><link rel="stylesheet" href="/static/css/style.css">
-<main class="box"><h1>لوحة الإدارة</h1><p>{{msg}}</p>
-<form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{session.csrf}}">
-{% if not session.admin %}<input type="password" name="password" required placeholder="كلمة المرور"><button>دخول</button>
-{% else %}{% for d in items %}<p dir="ltr">{{d.draw_date}} | published: {{d.published}} | {{d.updated}}</p>{% endfor %}
-<label>ملف JSON <input type="file" name="file" accept=".json"></label>
-<textarea name="data" rows="18" dir="ltr">{{body}}</textarea>
-{% if warn %}<label><input type="checkbox" name="confirm"> أؤكد نشر بيانات غير مكتملة</label>{% endif %}
-<button>تحقق واحفظ</button> <button name="logout">خروج</button>{% endif %}</form></main>
